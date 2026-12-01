@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vektor Interaktif | Media Pembelajaran Aljabar Linear</title>
+
+<style>
+:root {
+    --primary: #4f46e5;
+    --secondary: #7c3aed;
+    --accent: #06b6d4;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+
+    --bg: #f5f7ff;
+    --surface: #ffffff;
+    --surface2: #eef2ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3f0;
+
+    --shadow: 0 10px 30px rgba(30, 41, 59, 0.08);
+}
+
+body.dark {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface2: #273449;
+    --text: #e2e8f0;
+    --muted: #a1b0c5;
+    --border: #334155;
+
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.theme-btn,
+.menu-btn {
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    padding: 9px 13px;
+    border-radius: 10px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+.hero {
+    padding: 75px 0 60px;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(124,58,237,.15), transparent 30%),
+        radial-gradient(circle at 90% 30%, rgba(6,182,212,.15), transparent 30%);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 25px;
+}
+
+.hero-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.hero-visual svg {
+    width: 100%;
+    height: auto;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.btn.secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn.success {
+    background: var(--success);
+}
+
+.btn.danger {
+    background: var(--danger);
+}
+
+section {
+    padding: 65px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.material-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.material-card .material-number {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--surface2);
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.material-card details {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.material-card summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.material-card details p {
+    margin-top: 10px;
+}
+
+.formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+    font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.note {
+    border-left: 4px solid var(--accent);
+    background: var(--surface2);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+.lab-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.control-group input,
+.control-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.control-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.canvas-wrap {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface);
+}
+
+.result-box {
+    background: var(--surface2);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.result-box p {
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.robot-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 22px;
+}
+
+.robot-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.status-item {
+    background: var(--surface2);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.status-item strong {
+    display: block;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.status-item span {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.progress-track {
+    height: 10px;
+    background: var(--surface2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.1s;
+}
+
+.question {
+    margin-bottom: 20px;
+    padding: 18px;
+    background: var(--surface2);
+    border-radius: 14px;
+}
+
+.question h4 {
+    margin-bottom: 10px;
+}
+
+.question label {
+    display: block;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.question label:hover {
+    background: var(--surface);
+}
+
+.question input {
+    margin-right: 8px;
+}
+
+footer {
+    padding: 35px 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .hero-content,
+    .lab-layout,
+    .robot-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .control-panel {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .control-panel .full-width {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .control-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .robot-status {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .hero .btn {
+        margin-bottom: 10px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#beranda" class="logo">Vektor Interaktif</a>
+
+        <button class="menu-btn" id="menuBtn">☰ Menu</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#beranda">Beranda</a>
+            <a href="#materi">Materi</a>
+            <a href="#lab">Virtual Lab</a>
+            <a href="#robot">Simulasi Robot</a>
+            <a href="#latihan">Latihan</a>
+            <a href="#kuis">Kuis</a>
+            <button class="theme-btn" id="themeBtn">🌙</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="beranda">
+    <div class="container hero-content">
+        <div>
+            <h1>Belajar Vektor dengan <span>Interaktif</span></h1>
+            <p>
+                Media pembelajaran Aljabar Linear untuk memahami konsep vektor,
+                komponen, operasi vektor, serta penerapannya melalui grafik,
+                virtual lab, dan simulasi pergerakan robot.
+            </p>
+
+            <a href="#materi" class="btn">Mulai Belajar</a>
+            <a href="#lab" class="btn secondary">Buka Virtual Lab</a>
+        </div>
+
+        <div class="hero-visual">
+            <svg viewBox="0 0 400 280" aria-label="Ilustrasi vektor">
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10"
+                        refX="8" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#4f46e5"/>
+                    </marker>
+                </defs>
+
+                <line x1="40" y1="220" x2="360" y2="220"
+                    stroke="currentColor" stroke-width="2"/>
+                <line x1="80" y1="250" x2="80" y2="25"
+                    stroke="currentColor" stroke-width="2"/>
+
+                <line x1="80" y1="220" x2="280" y2="80"
+                    stroke="#4f46e5" stroke-width="5"
+                    marker-end="url(#arrow)"/>
+
+                <line x1="80" y1="220" x2="280" y2="220"
+                    stroke="#06b6d4" stroke-width="3" stroke-dasharray="8 6"/>
+
+                <line x1="280" y1="220" x2="280" y2="80"
+                    stroke="#16a34a" stroke-width="3" stroke-dasharray="8 6"/>
+
+                <text x="170" y="190" fill="#06b6d4" font-size="18">Aₓ</text>
+                <text x="295" y="150" fill="#16a34a" font-size="18">Aᵧ</text>
+                <text x="175" y="115" fill="#4f46e5" font-size="20">A</text>
+
+                <text x="350" y="245" fill="currentColor">x</text>
+                <text x="55" y="30" fill="currentColor">y</text>
+                <text x="65" y="240" fill="currentColor">(0,0)</text>
+                <text x="285" y="70" fill="currentColor">(3,4)</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section id="materi">
+    <div class="container">
+        <div class="section-title">
+            <h2>Materi Vektor</h2>
+            <p>Pelajari konsep dasar hingga penerapan vektor.</p>
+        </div>
+
+        <div class="grid" id="materialGrid"></div>
+    </div>
+</section>
+
+<section id="lab">
+    <div class="container">
+        <div class="section-title">
+            <h2>Virtual Lab Vektor</h2>
+            <p>Ubah komponen vektor dan amati hasilnya secara langsung.</p>
+        </div>
+
+        <div class="lab-layout">
+            <div class="card control-panel">
+                <div class="control-group full-width">
+                    <label for="dimension">Dimensi Grafik</label>
+                    <select id="dimension">
+                        <option value="2">2 Dimensi (2D)</option>
+                        <option value="3">3 Dimensi (3D)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Vektor A - X</label>
+                    <input type="number" id="Ax" value="3" min="-10" max="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Vektor A - Y</label>
+                    <input type="number" id="Ay" value="4" min="-10" max="10">
+                </div>
+
+                <div class="control-group" id="AzGroup">
+                    <label>Vektor A - Z</label>
+                    <input type="number" id="Az" value="2" min="-10" max="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Vektor B - X</label>
+                    <input type="number" id="Bx" value="2" min="-10" max="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Vektor B - Y</label>
+                    <input type="number" id="By" value="1" min="-10" max="10">
+                </div>
+
+                <div class="control-group" id="BzGroup">
+                    <label>Vektor B - Z</label>
+                    <input type="number" id="Bz" value="3" min="-10" max="10">
+                </div>
+
+                <div class="control-group full-width">
+                    <label for="operation">Operasi Vektor</label>
+                    <select id="operation">
+                        <option value="sum">A + B</option>
+                        <option value="subtract">A - B</option>
+                    </select>
+                </div>
+
+                <button class="btn full-width" id="resetLab">Reset Virtual Lab</button>
+
+                <div class="result-box full-width" id="labResult"></div>
+            </div>
+
+            <div>
+                <div class="canvas-wrap">
+                    <canvas id="vectorCanvas" width="800" height="520"></canvas>
+                </div>
+
+                <div class="note">
+                    <strong>Petunjuk:</strong>
+                    Vektor digambarkan sebagai panah. Pangkal panah menunjukkan
+                    titik awal, sedangkan ujung panah menunjukkan titik akhir.
+                    Pada grafik 3D, sumbu Z ditampilkan sebagai arah miring
+                    untuk membantu visualisasi.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="robot">
+    <div class="container">
+        <div class="section-title">
+            <h2>Simulasi Pergerakan Robot</h2>
+            <p>Amati hubungan posisi, perpindahan, dan jarak tempuh robot.</p>
+        </div>
+
+        <div class="robot-layout">
+            <div class="card control-panel">
+                <div class="control-group">
+                    <label for="targetX">Target X</label>
+                    <input type="number" id="targetX" value="3" min="-10" max="10">
+                </div>
+
+                <div class="control-group">
+                    <label for="targetY">Target Y</label>
+                    <input type="number" id="targetY" value="4" min="-10" max="10">
+                </div>
+
+                <button class="btn" id="startRobot">▶ Jalankan Robot</button>
+                <button class="btn secondary" id="pauseRobot">⏸ Jeda</button>
+                <button class="btn danger" id="resetRobot">↺ Reset Robot</button>
+
+                <div class="progress-track">
+                    <div class="progress-bar" id="robotProgress"></div>
+                </div>
+
+                <div class="robot-status">
+                    <div class="status-item">
+                        <strong id="robotXDisplay">0</strong>
+                        <span>Posisi X</span>
+                    </div>
+
+                    <div class="status-item">
+                        <strong id="robotYDisplay">0</strong>
+                        <span>Posisi Y</span>
+                    </div>
+
+                    <div class="status-item">
+                        <strong id="robotDistance">0</strong>
+                        <span>Jarak</span>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <p><strong>Perpindahan:</strong></p>
+                    <p id="robotDisplacement">(0, 0)</p>
+                    <p><strong>Besar perpindahan:</strong></p>
+                    <p id="robotMagnitude">0 satuan</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="canvas-wrap">
+                    <canvas id="robotCanvas" width="800" height="520"></canvas>
+                </div>
+
+                <div class="note">
+                    Robot dimulai dari titik (0,0). Ketika target diubah,
+                    robot bergerak menuju titik tujuan. Garis putus-putus
+                    menunjukkan lintasan, sedangkan panah menunjukkan
+                    perpindahan dari titik awal ke titik akhir.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="latihan">
+    <div class="container">
+        <div class="section-title">
+            <h2>Latihan Soal</h2>
+            <p>Uji pemahaman konsep vektor melalui contoh soal.</p>
+        </div>
+
+        <div class="grid" id="exerciseGrid"></div>
+    </div>
+</section>
+
+<section id="kuis">
+    <div class="container">
+        <div class="section-title">
+            <h2>Kuis Vektor</h2>
+            <p>Jawab 10 pertanyaan untuk mengukur pemahamanmu.</p>
+        </div>
+
+        <div class="card">
+            <div id="quizArea"></div>
+            <button class="btn" id="submitQuiz">Periksa Jawaban</button>
+            <button class="btn secondary" id="restartQuiz">Ulangi Kuis</button>
+            <div class="result-box" id="quizResult"></div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>Vektor Interaktif | Media Pembelajaran Aljabar Linear</p>
+        <p>Belajar konsep vektor melalui visualisasi dan simulasi.</p>
+    </div>
+</footer>
+
+<script>
+/* =========================
+   NAVBAR DAN MODE GELAP
+========================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+const themeBtn = document.getElementById("themeBtn");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+    });
+});
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    themeBtn.textContent =
+        document.body.classList.contains("dark") ? "☀️" : "🌙";
+
+    drawVectorGraph();
+    drawRobot();
+});
+
+
+/* =========================
+   MATERI 16 TOPIK VEKTOR
+========================= */
+
+const materials = [
+{
+title: "Pengertian Vektor",
+desc: "Vektor adalah besaran yang memiliki nilai dan arah.",
+formula: "A = (Aₓ, Aᵧ)",
+explanation:
+"Vektor berbeda dari skalar. Skalar hanya memiliki nilai, sedangkan vektor memiliki nilai sekaligus arah. Contoh vektor adalah perpindahan, kecepatan, dan gaya. Dalam grafik, vektor biasanya digambarkan sebagai panah.",
+example:
+"Misalnya seseorang berpindah 3 meter ke timur dan 4 meter ke utara. Perpindahan tersebut dapat dinyatakan sebagai vektor (3,4).",
+application:
+"Vektor digunakan untuk menjelaskan perpindahan benda, gaya yang bekerja pada benda, dan arah gerak robot."
+},
+{
+title: "Skalar dan Vektor",
+desc: "Membedakan besaran yang hanya memiliki nilai dan besaran yang memiliki arah.",
+formula: "Skalar: 5 kg | Vektor: 5 m/s ke timur",
+explanation:
+"Besaran skalar cukup dinyatakan dengan nilai dan satuan. Besaran vektor memerlukan nilai, satuan, dan arah. Massa dan waktu termasuk skalar, sedangkan gaya dan perpindahan termasuk vektor.",
+example:
+"Massa sebuah benda 2 kg merupakan skalar. Perpindahan 2 meter ke kanan merupakan vektor.",
+application:
+"Perbedaan ini penting saat menghitung gerak, karena arah dapat memengaruhi hasil penjumlahan."
+},
+{
+title: "Notasi Vektor",
+desc: "Cara menuliskan vektor menggunakan huruf dan komponen.",
+formula: "A = Aₓ i + Aᵧ j",
+explanation:
+"Vektor dapat ditulis menggunakan huruf tebal, tanda panah di atas huruf, atau komponen koordinat. Simbol i dan j adalah vektor satuan pada sumbu X dan Y.",
+example:
+"Vektor A = (3,4) dapat ditulis A = 3i + 4j.",
+application:
+"Notasi komponen memudahkan perhitungan vektor secara aljabar."
+},
+{
+title: "Koordinat Kartesius",
+desc: "Sistem koordinat untuk menunjukkan posisi suatu titik.",
+formula: "P = (x,y)",
+explanation:
+"Sumbu X menunjukkan arah mendatar dan sumbu Y menunjukkan arah tegak. Titik perpotongan kedua sumbu disebut titik asal atau origin, yaitu (0,0).",
+example:
+"Titik P(3,4) berada 3 satuan ke kanan dan 4 satuan ke atas dari titik asal.",
+application:
+"Koordinat digunakan dalam peta, grafik, navigasi, dan penentuan posisi robot."
+},
+{
+title: "Komponen Vektor",
+desc: "Vektor dapat diuraikan menjadi komponen pada sumbu koordinat.",
+formula: "Aₓ = A cos θ | Aᵧ = A sin θ",
+explanation:
+"Komponen X dan Y menunjukkan bagian vektor pada masing-masing sumbu. Jika sudut θ diukur dari sumbu X positif, komponen mendatar menggunakan cosinus dan komponen tegak menggunakan sinus.",
+example:
+"Jika vektor memiliki besar 10 dan sudut 30°, maka Aₓ = 10 cos 30° dan Aᵧ = 10 sin 30°.",
+application:
+"Komponen vektor digunakan untuk menganalisis gaya pada bidang miring dan gerak dua dimensi."
+},
+{
+title: "Vektor 3 Dimensi",
+desc: "Vektor yang memiliki komponen X, Y, dan Z.",
+formula: "A = (Aₓ,Aᵧ,Aᶻ)",
+explanation:
+"Vektor tiga dimensi digunakan untuk menunjukkan arah dan posisi dalam ruang. Selain sumbu X dan Y, terdapat sumbu Z yang mewakili dimensi ketiga.",
+example:
+"A = (2,3,4) berarti 2 satuan pada X, 3 satuan pada Y, dan 4 satuan pada Z.",
+application:
+"Vektor 3D digunakan dalam animasi, pemodelan ruang, robotika, dan fisika."
+},
+{
+title: "Besar Vektor",
+desc: "Besar vektor menunjukkan panjang vektor.",
+formula: "|A| = √(Aₓ² + Aᵧ²)",
+explanation:
+"Besar vektor diperoleh dari panjang panah vektor. Pada dua dimensi, rumusnya berasal dari teorema Pythagoras. Pada tiga dimensi, komponen Z juga dimasukkan.",
+example:
+"Jika A = (3,4), maka |A| = √(3² + 4²) = √25 = 5.",
+application:
+"Besar vektor digunakan untuk menghitung panjang perpindahan atau besar resultan gaya."
+},
+{
+title: "Arah Vektor",
+desc: "Arah vektor dapat dinyatakan menggunakan sudut terhadap sumbu.",
+formula: "θ = tan⁻¹(Aᵧ/Aₓ)",
+explanation:
+"Sudut vektor menunjukkan kemiringan arah vektor terhadap sumbu acuan. Penentuan kuadran perlu diperhatikan agar arah sudut tidak keliru.",
+example:
+"Vektor (3,4) memiliki sudut sekitar 53,13° terhadap sumbu X positif.",
+application:
+"Arah vektor digunakan untuk menentukan arah gerak dan arah gaya."
+},
+{
+title: "Posisi dan Perpindahan",
+desc: "Posisi menyatakan letak, sedangkan perpindahan menyatakan perubahan posisi.",
+formula: "Δr = r₂ - r₁",
+explanation:
+"Perpindahan adalah vektor dari posisi awal ke posisi akhir. Perpindahan tidak selalu sama dengan panjang lintasan yang ditempuh.",
+example:
+"Jika posisi awal (0,0) dan posisi akhir (3,4), perpindahannya adalah (3,4).",
+application:
+"Konsep ini digunakan dalam gerak benda, navigasi, dan simulasi robot."
+},
+{
+title: "Penjumlahan Vektor",
+desc: "Penjumlahan vektor dilakukan dengan menjumlahkan komponen sejenis.",
+formula: "A + B = (Aₓ+Bₓ, Aᵧ+Bᵧ)",
+explanation:
+"Komponen X dijumlahkan dengan komponen X, dan komponen Y dijumlahkan dengan komponen Y. Penjumlahan dapat digambarkan menggunakan metode ujung ke pangkal.",
+example:
+"A = (3,4), B = (2,1), maka A+B = (5,5).",
+application:
+"Digunakan untuk mencari resultan gaya dan resultan perpindahan."
+},
+{
+title: "Pengurangan Vektor",
+desc: "Pengurangan vektor dilakukan dengan mengurangkan komponen sejenis.",
+formula: "A - B = (Aₓ-Bₓ, Aᵧ-Bᵧ)",
+explanation:
+"Pengurangan vektor dapat dipandang sebagai penjumlahan dengan vektor lawan. Vektor lawan memiliki besar yang sama tetapi arah berlawanan.",
+example:
+"A = (3,4), B = (2,1), maka A-B = (1,3).",
+application:
+"Digunakan untuk menentukan perubahan vektor atau selisih posisi."
+},
+{
+title: "Perkalian Skalar",
+desc: "Perkalian vektor dengan bilangan skalar mengubah besar vektor.",
+formula: "kA = (kAₓ,kAᵧ)",
+explanation:
+"Jika skalar positif, arah vektor tetap. Jika skalar negatif, arah vektor berbalik. Nilai mutlak skalar menentukan perubahan besar vektor.",
+example:
+"Jika A = (2,3), maka 2A = (4,6), sedangkan -A = (-2,-3).",
+application:
+"Digunakan untuk mengubah besar gaya atau memperbesar dan memperkecil vektor."
+},
+{
+title: "Hasil Kali Titik",
+desc: "Hasil kali titik menghasilkan besaran skalar.",
+formula: "A · B = AₓBₓ + AᵧBᵧ",
+explanation:
+"Hasil kali titik menggabungkan dua vektor dan menghasilkan satu nilai skalar. Hasil kali titik juga berkaitan dengan sudut antara dua vektor.",
+example:
+"A=(1,2), B=(3,4), maka A·B = 1(3)+2(4)=11.",
+application:
+"Digunakan dalam perhitungan usaha, sudut antarvektor, dan proyeksi vektor."
+},
+{
+title: "Hasil Kali Silang",
+desc: "Hasil kali silang dua vektor menghasilkan vektor yang tegak lurus.",
+formula: "|A × B| = |A||B| sin θ",
+explanation:
+"Hasil kali silang pada vektor tiga dimensi menghasilkan vektor yang tegak lurus terhadap kedua vektor asal. Arah hasilnya mengikuti aturan tangan kanan.",
+example:
+"i × j = k, j × k = i, dan k × i = j. Jika urutan dibalik, hasilnya bernilai negatif.",
+application:
+"Digunakan untuk menghitung momen gaya dan luas jajargenjang."
+},
+{
+title: "Vektor Satuan",
+desc: "Vektor satuan memiliki besar satu.",
+formula: "â = A / |A|",
+explanation:
+"Vektor satuan menunjukkan arah vektor tanpa mengubah arah tersebut. Besarnya selalu satu karena setiap komponen dibagi dengan besar vektor.",
+example:
+"Jika A=(3,4) dan |A|=5, maka vektor satuannya adalah (3/5,4/5).",
+application:
+"Digunakan untuk menyatakan arah gaya, arah gerak, dan arah sumbu."
+},
+{
+title: "Penerapan Vektor",
+desc: "Vektor digunakan untuk menyelesaikan masalah nyata.",
+formula: "R = A + B",
+explanation:
+"Vektor membantu menggambarkan besaran yang memiliki arah. Dalam fisika, beberapa gaya dapat bekerja pada satu benda dan menghasilkan gaya resultan.",
+example:
+"Robot bergerak 3 satuan ke kanan dan 4 satuan ke atas. Perpindahan robot adalah vektor (3,4) dengan besar 5 satuan.",
+application:
+"Vektor diterapkan dalam mekanika, navigasi, grafika komputer, robotika, dan analisis gerak."
+}
+];
+
+const materialGrid = document.getElementById("materialGrid");
+
+materials.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "card material-card";
+
+    card.innerHTML = `
+        <div class="material-number">${index + 1}</div>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+
+        <div class="formula">${item.formula}</div>
+
+        <details>
+            <summary>Pelajari penjelasan</summary>
+            <p>${item.explanation}</p>
+            <div class="note">
+                <strong>Contoh:</strong><br>
+                ${item.example}
+            </div>
+            <p><strong>Penerapan:</strong> ${item.application}</p>
+        </details>
+    `;
+
+    materialGrid.appendChild(card);
+});
+
+
+/* =========================
+   VIRTUAL LAB
+========================= */
+
+const vectorCanvas = document.getElementById("vectorCanvas");
+const vectorCtx = vectorCanvas.getContext("2d");
+
+const vectorInputs = ["Ax","Ay","Az","Bx","By","Bz"];
+const dimensionInput = document.getElementById("dimension");
+const operationInput = document.getElementById("operation");
+
+function getVectorValues() {
+    const values = {};
+
+    vectorInputs.forEach(id => {
+        values[id] = Number(document.getElementById(id).value) || 0;
+    });
+
+    return values;
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, label) {
+    const headLength = 12;
+    const angle = Math.atan2(y2-y1, x2-x1);
+
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2,y2);
+    ctx.lineTo(
+        x2-headLength*Math.cos(angle-Math.PI/6),
+        y2-headLength*Math.sin(angle-Math.PI/6)
+    );
+    ctx.lineTo(
+        x2-headLength*Math.cos(angle+Math.PI/6),
+        y2-headLength*Math.sin(angle+Math.PI/6)
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.font = "bold 16px Arial";
+    ctx.fillText(label, x2+8, y2-8);
+}
+
+function drawVectorGraph() {
+    const width = vectorCanvas.width;
+    const height = vectorCanvas.height;
+
+    vectorCtx.clearRect(0,0,width,height);
+
+    const values = getVectorValues();
+    const is3D = dimensionInput.value === "3";
+
+    document.getElementById("AzGroup").style.display =
+        is3D ? "flex" : "none";
+
+    document.getElementById("BzGroup").style.display =
+        is3D ? "flex" : "none";
+
+    const centerX = width/2;
+    const centerY = height/2;
+    const scale = 22;
+
+    vectorCtx.strokeStyle = getComputedStyle(document.body)
+        .getPropertyValue("--border");
+    vectorCtx.lineWidth = 1;
+
+    for (let x=0; x<=width; x+=scale) {
+        vectorCtx.beginPath();
+        vectorCtx.moveTo(x,0);
+        vectorCtx.lineTo(x,height);
+        vectorCtx.stroke();
+    }
+
+    for (let y=0; y<=height; y+=scale) {
+        vectorCtx.beginPath();
+        vectorCtx.moveTo(0,y);
+        vectorCtx.lineTo(width,y);
+        vectorCtx.stroke();
+    }
+
+    vectorCtx.strokeStyle = getComputedStyle(document.body)
+        .getPropertyValue("--text");
+    vectorCtx.lineWidth = 2;
+
+    vectorCtx.beginPath();
+    vectorCtx.moveTo(30,centerY);
+    vectorCtx.lineTo(width-30,centerY);
+    vectorCtx.stroke();
+
+    vectorCtx.beginPath();
+    vectorCtx.moveTo(centerX,height-30);
+    vectorCtx.lineTo(centerX,30);
+    vectorCtx.stroke();
+
+    vectorCtx.fillStyle = getComputedStyle(document.body)
+        .getPropertyValue("--text");
+    vectorCtx.font = "16px Arial";
+    vectorCtx.fillText("X",width-25,centerY-10);
+    vectorCtx.fillText("Y",centerX+10,25);
+    vectorCtx.fillText("(0,0)",centerX+8,centerY+20);
+
+    let ax = values.Ax;
+    let ay = values.Ay;
+    let bx = values.Bx;
+    let by = values.By;
+
+    if (is3D) {
+        ax += values.Az * 0.5;
+        ay -= values.Az * 0.5;
+        bx += values.Bz * 0.5;
+        by -= values.Bz * 0.5;
+
+        vectorCtx.fillText("Z ↗",centerX+80,centerY-80);
+    }
+
+    drawArrow(
+        vectorCtx,
+        centerX,
+        centerY,
+        centerX+ax*scale,
+        centerY-ay*scale,
+        "#4f46e5",
+        "A"
+    );
+
+    drawArrow(
+        vectorCtx,
+        centerX,
+        centerY,
+        centerX+bx*scale,
+        centerY-by*scale,
+        "#06b6d4",
+        "B"
+    );
+
+    let rx, ry, rz;
+
+    if (operationInput.value === "sum") {
+        rx = values.Ax + values.Bx;
+        ry = values.Ay + values.By;
+        rz = values.Az + values.Bz;
+    } else {
+        rx = values.Ax - values.Bx;
+        ry = values.Ay - values.By;
+        rz = values.Az - values.Bz;
+    }
+
+    let resultX = rx;
+    let resultY = ry;
+
+    if (is3D) {
+        resultX += rz*0.5;
+        resultY -= rz*0.5;
+    }
+
+    drawArrow(
+        vectorCtx,
+        centerX,
+        centerY,
+        centerX+resultX*scale,
+        centerY-resultY*scale,
+        "#16a34a",
+        "R"
+    );
+
+    const magnitude = is3D
+        ? Math.sqrt(rx*rx + ry*ry + rz*rz)
+        : Math.sqrt(rx*rx + ry*ry);
+
+    document.getElementById("labResult").innerHTML = `
+        <p><strong>Vektor A:</strong> (${values.Ax}, ${values.Ay}${is3D ? ", "+values.Az : ""})</p>
+        <p><strong>Vektor B:</strong> (${values.Bx}, ${values.By}${is3D ? ", "+values.Bz : ""})</p>
+        <p><strong>Hasil operasi:</strong> (${rx}, ${ry}${is3D ? ", "+rz : ""})</p>
+        <p><strong>Besar resultan:</strong> ${magnitude.toFixed(2)} satuan</p>
+    `;
+}
+
+vectorInputs.forEach(id => {
+    document.getElementById(id).addEventListener("input", drawVectorGraph);
+});
+
+dimensionInput.addEventListener("change", drawVectorGraph);
+operationInput.addEventListener("change", drawVectorGraph);
+
+document.getElementById("resetLab").addEventListener("click", () => {
+    const defaults = {
+        Ax:3, Ay:4, Az:2,
+        Bx:2, By:1, Bz:3
+    };
+
+    Object.keys(defaults).forEach(id => {
+        document.getElementById(id).value = defaults[id];
+    });
+
+    dimensionInput.value = "2";
+    operationInput.value = "sum";
+
+    drawVectorGraph();
+});
+
+
+/* =========================
+   SIMULASI ROBOT
+========================= */
+
+const robotCanvas = document.getElementById("robotCanvas");
+const robotCtx = robotCanvas.getContext("2d");
+
+let robotPosition = {x:0,y:0};
+let robotTarget = {x:3,y:4};
+let robotAnimating = false;
+let robotLastTime = 0;
+let robotDistanceTravelled = 0;
+
+const ROBOT_SPEED = 3.5;
+
+function getRobotTarget() {
+    return {
+        x: Math.max(-10, Math.min(10,
+            Number(document.getElementById("targetX").value) || 0)),
+        y: Math.max(-10, Math.min(10,
+            Number(document.getElementById("targetY").value) || 0))
+    };
+}
+
+function drawRobot() {
+    const width = robotCanvas.width;
+    const height = robotCanvas.height;
+
+    robotCtx.clearRect(0,0,width,height);
+
+    const centerX = width/2;
+    const centerY = height/2;
+    const scale = 22;
+
+    robotCtx.strokeStyle = getComputedStyle(document.body)
+        .getPropertyValue("--border");
+    robotCtx.lineWidth = 1;
+
+    for (let x=0; x<width; x+=scale) {
+        robotCtx.beginPath();
+        robotCtx.moveTo(x,0);
+        robotCtx.lineTo(x,height);
+        robotCtx.stroke();
+    }
+
+    for (let y=0; y<height; y+=scale) {
+        robotCtx.beginPath();
+        robotCtx.moveTo(0,y);
+        robotCtx.lineTo(width,y);
+        robotCtx.stroke();
+    }
+
+    robotCtx.strokeStyle = getComputedStyle(document.body)
+        .getPropertyValue("--text");
+    robotCtx.lineWidth = 2;
+
+    robotCtx.beginPath();
+    robotCtx.moveTo(30,centerY);
+    robotCtx.lineTo(width-30,centerY);
+    robotCtx.stroke();
+
+    robotCtx.beginPath();
+    robotCtx.moveTo(centerX,height-30);
+    robotCtx.lineTo(centerX,30);
+    robotCtx.stroke();
+
+    const startX = centerX;
+    const startY = centerY;
+
+    const targetX = centerX + robotTarget.x*scale;
+    const targetY = centerY - robotTarget.y*scale;
+
+    const currentX = centerX + robotPosition.x*scale;
+    const currentY = centerY - robotPosition.y*scale;
+
+    // Garis lintasan dari titik awal ke target
+    robotCtx.setLineDash([8,6]);
+    robotCtx.strokeStyle = "#94a3b8";
+    robotCtx.lineWidth = 2;
+
+    robotCtx.beginPath();
+    robotCtx.moveTo(startX,startY);
+    robotCtx.lineTo(targetX,targetY);
+    robotCtx.stroke();
+
+    robotCtx.setLineDash([]);
+
+    // Panah perpindahan
+    drawArrow(
+        robotCtx,
+        startX,
+        startY,
+        targetX,
+        targetY,
+        "#4f46e5",
+        "Δr"
+    );
+
+    // Titik tujuan
+    robotCtx.fillStyle = "#dc2626";
+    robotCtx.beginPath();
+    robotCtx.arc(targetX,targetY,8,0,Math.PI*2);
+    robotCtx.fill();
+
+    robotCtx.fillStyle = getComputedStyle(document.body)
+        .getPropertyValue("--text");
+    robotCtx.font = "16px Arial";
+    robotCtx.fillText(
+        `Target (${robotTarget.x}, ${robotTarget.y})`,
+        targetX+12,
+        targetY-12
+    );
+
+    // Robot sederhana
+    robotCtx.fillStyle = "#06b6d4";
+    robotCtx.fillRect(currentX-18,currentY-18,36,36);
+
+    robotCtx.fillStyle = "#ffffff";
+    robotCtx.fillRect(currentX-10,currentY-8,7,7);
+    robotCtx.fillRect(currentX+3,currentY-8,7,7);
+
+    robotCtx.fillStyle = "#0f172a";
+    robotCtx.fillRect(currentX-8,currentY+5,16,4);
+
+    robotCtx.fillStyle = "#4f46e5";
+    robotCtx.beginPath();
+    robotCtx.arc(startX,startY,5,0,Math.PI*2);
+    robotCtx.fill();
+
+    document.getElementById("robotXDisplay").textContent =
+        robotPosition.x.toFixed(2);
+
+    document.getElementById("robotYDisplay").textContent =
+        robotPosition.y.toFixed(2);
+
+    document.getElementById("robotDistance").textContent =
+        robotDistanceTravelled.toFixed(2);
+
+    document.getElementById("robotDisplacement").textContent =
+        `(${robotTarget.x}, ${robotTarget.y})`;
+
+    const magnitude = Math.sqrt(
+        robotTarget.x**2 + robotTarget.y**2
+    );
+
+    document.getElementById("robotMagnitude").textContent =
+        magnitude.toFixed(2) + " satuan";
+
+    const progress = magnitude === 0 ? 100 :
+        Math.min(100,
+            Math.sqrt(robotPosition.x**2 + robotPosition.y**2)
+            / magnitude * 100
+        );
+
+    document.getElementById("robotProgress").style.width =
+        progress + "%";
+}
+
+function animateRobot(timestamp) {
+    if (!robotAnimating) return;
+
+    if (!robotLastTime) robotLastTime = timestamp;
+
+    const dt = Math.min((timestamp-robotLastTime)/1000,0.05);
+    robotLastTime = timestamp;
+
+    const dx = robotTarget.x-robotPosition.x;
+    const dy = robotTarget.y-robotPosition.y;
+    const distance = Math.sqrt(dx*dx+dy*dy);
+
+    if (distance < 0.03) {
+        robotPosition.x = robotTarget.x;
+        robotPosition.y = robotTarget.y;
+        robotAnimating = false;
+        robotLastTime = 0;
+        drawRobot();
+        return;
+    }
+
+    const step = Math.min(ROBOT_SPEED*dt,distance);
+
+    const moveX = dx/distance*step;
+    const moveY = dy/distance*step;
+
+    robotPosition.x += moveX;
+    robotPosition.y += moveY;
+
+    robotDistanceTravelled += step;
+
+    drawRobot();
+
+    requestAnimationFrame(animateRobot);
+}
+
+document.getElementById("startRobot").addEventListener("click", () => {
+    robotTarget = getRobotTarget();
+
+    if (!robotAnimating) {
+        robotAnimating = true;
+        robotLastTime = 0;
+        requestAnimationFrame(animateRobot);
+    }
+});
+
+document.getElementById("pauseRobot").addEventListener("click", () => {
+    robotAnimating = false;
+    robotLastTime = 0;
+});
+
+document.getElementById("resetRobot").addEventListener("click", () => {
+    robotAnimating = false;
+    robotLastTime = 0;
+
+    robotPosition = {x:0,y:0};
+    robotDistanceTravelled = 0;
+    robotTarget = getRobotTarget();
+
+    drawRobot();
+});
+
+["targetX","targetY"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+        robotTarget = getRobotTarget();
+        drawRobot();
+    });
+});
+
+
+/* =========================
+   LATIHAN SOAL
+========================= */
+
+const exercises = [
+{
+q:"Diketahui A=(3,4). Tentukan besar vektor A.",
+answer:"5",
+solution:"|A| = √(3²+4²) = √25 = 5."
+},
+{
+q:"Diketahui A=(2,5) dan B=(1,3). Tentukan A+B.",
+answer:"(3,8)",
+solution:"A+B=(2+1,5+3)=(3,8)."
+},
+{
+q:"Diketahui A=(7,4) dan B=(2,1). Tentukan A-B.",
+answer:"(5,3)",
+solution:"A-B=(7-2,4-1)=(5,3)."
+},
+{
+q:"Vektor A=(6,8). Berapakah besar vektor A?",
+answer:"10",
+solution:"|A|=√(36+64)=√100=10."
+},
+{
+q:"Seseorang bergerak 3 m ke timur dan 4 m ke utara. Berapa besar perpindahannya?",
+answer:"5 m",
+solution:"Perpindahan=√(3²+4²)=5 m."
+}
+];
+
+const exerciseGrid = document.getElementById("exerciseGrid");
+
+exercises.forEach((item,index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <h3>Soal ${index+1}</h3>
+        <p>${item.q}</p>
+        <details>
+            <summary>Lihat pembahasan</summary>
+            <p><strong>Jawaban:</strong> ${item.answer}</p>
+            <p>${item.solution}</p>
+        </details>
+    `;
+
+    exerciseGrid.appendChild(card);
+});
+
+
+/* =========================
+   KUIS 10 SOAL
+========================= */
+
+const quizQuestions = [
+{
+q:"Besaran yang memiliki nilai dan arah disebut...",
+options:["Skalar","Vektor","Massa","Waktu"],
+answer:1
+},
+{
+q:"Besar vektor A=(3,4) adalah...",
+options:["3","4","5","7"],
+answer:2
+},
+{
+q:"Vektor satuan memiliki besar...",
+options:["0","1","2","Tidak tentu"],
+answer:1
+},
+{
+q:"Jika A=(2,3) dan B=(1,4), maka A+B adalah...",
+options:["(1,1)","(3,7)","(2,7)","(1,7)"],
+answer:1
+},
+{
+q:"Jika A=(5,7) dan B=(2,3), maka A-B adalah...",
+options:["(7,10)","(3,4)","(2,4)","(3,10)"],
+answer:1
+},
+{
+q:"Hasil kali titik dua vektor menghasilkan...",
+options:["Vektor","Skalar","Matriks","Sudut saja"],
+answer:1
+},
+{
+q:"Vektor perpindahan menunjukkan...",
+options:["Panjang lintasan","Perubahan posisi","Massa benda","Waktu gerak"],
+answer:1
+},
+{
+q:"Komponen vektor pada sumbu X disebut...",
+options:["Komponen vertikal","Komponen horizontal","Komponen Z","Resultan"],
+answer:1
+},
+{
+q:"Besar vektor 3D A=(1,2,2) adalah...",
+options:["2","3","4","5"],
+answer:1
+},
+{
+q:"Jika vektor dikalikan skalar negatif, arahnya...",
+options:["Tetap","Berbalik","Selalu ke atas","Menjadi nol"],
+answer:1
+}
+];
+
+const quizArea = document.getElementById("quizArea");
+
+function renderQuiz() {
+    quizArea.innerHTML = "";
+
+    quizQuestions.forEach((question,index) => {
+        const div = document.createElement("div");
+        div.className = "question";
+
+        let optionsHTML = "";
+
+        question.options.forEach((option,optionIndex) => {
+            optionsHTML += `
+                <label>
+                    <input type="radio"
+                        name="q${index}"
+                        value="${optionIndex}">
+                    ${String.fromCharCode(65+optionIndex)}.
+                    ${option}
+                </label>
+            `;
+        });
+
+        div.innerHTML = `
+            <h4>${index+1}. ${question.q}</h4>
+            ${optionsHTML}
+        `;
+
+        quizArea.appendChild(div);
+    });
+}
+
+renderQuiz();
+
+document.getElementById("submitQuiz").addEventListener("click", () => {
+    let score = 0;
+    let answered = 0;
+
+    quizQuestions.forEach((question,index) => {
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if (selected) {
+            answered++;
+
+            if (Number(selected.value) === question.answer) {
+                score++;
+            }
+        }
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (answered < quizQuestions.length) {
+        result.innerHTML = `
+            <p>Jawaban yang sudah diisi: ${answered} dari 10.</p>
+            <p>Silakan lengkapi semua pertanyaan terlebih dahulu.</p>
+        `;
+        return;
+    }
+
+    const percentage = score/quizQuestions.length*100;
+
+    result.innerHTML = `
+        <h3>Hasil Kuis</h3>
+        <p>Jawaban benar: ${score} dari 10</p>
+        <p>Nilai: ${percentage.toFixed(0)}</p>
+        <p>${percentage >= 70
+            ? "Bagus! Kamu sudah memahami sebagian besar konsep."
+            : "Tetap semangat. Pelajari kembali materi dan coba lagi."}
+        </p>
+    `;
+});
+
+document.getElementById("restartQuiz").addEventListener("click", () => {
+    renderQuiz();
+    document.getElementById("quizResult").innerHTML = "";
+});
+
+
+/* =========================
+   INISIALISASI
+========================= */
+
+drawVectorGraph();
+drawRobot();
+
+</script>
+
+
+<!-- ==========================================
+     BAGIAN PENERAPAN VEKTOR DALAM FISIKA
+========================================== -->
+
+<style>
+.fisika-section {
+    background: var(--bg);
+    padding: 65px 0;
+}
+
+.fisika-intro {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.fisika-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.fisika-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+}
+
+.fisika-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.fisika-card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.fisika-rumus {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.fisika-contoh {
+    background: var(--surface2);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 12px;
+}
+
+.fisika-contoh strong {
+    color: var(--primary);
+}
+
+.fisika-calculator {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.fisika-calculator h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.fisika-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.fisika-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fisika-field label {
+    font-weight: bold;
+}
+
+.fisika-field input,
+.fisika-field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.fisika-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.fisika-btn:hover {
+    opacity: 0.85;
+}
+
+.fisika-hasil {
+    display: none;
+    background: var(--surface2);
+    border-left: 4px solid var(--success);
+    border-radius: 10px;
+    padding: 17px;
+    margin-top: 20px;
+}
+
+.fisika-hasil h4 {
+    color: var(--success);
+    margin-bottom: 10px;
+}
+
+.fisika-hasil p {
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 650px) {
+    .fisika-grid,
+    .fisika-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="fisika-section" id="penerapan-fisika">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Penerapan Vektor dalam Fisika</h2>
+            <p class="fisika-intro">
+                Vektor tidak hanya digunakan dalam matematika,
+                tetapi juga memiliki peranan penting dalam fisika.
+                Konsep vektor membantu menjelaskan besaran yang
+                memiliki besar dan arah dalam kehidupan sehari-hari.
+            </p>
+        </div>
+
+        <div class="fisika-grid">
+
+            <!-- PENERAPAN 1 -->
+            <div class="fisika-card">
+                <h3>1. Resultan Gaya</h3>
+
+                <p>
+                    Dalam fisika, vektor digunakan untuk menentukan
+                    resultan beberapa gaya yang bekerja pada suatu
+                    benda. Gaya memiliki besar dan arah sehingga
+                    dapat dijumlahkan menggunakan operasi vektor.
+                </p>
+
+                <div class="fisika-rumus">
+                    Fᵣ = F₁ + F₂
+                </div>
+
+                <div class="fisika-contoh">
+                    <strong>Contoh soal:</strong>
+                    <p>
+                        Sebuah benda mendapatkan gaya 3 N ke kanan
+                        dan 4 N ke atas.
+                    </p>
+                    <p>Fᵣ = (3, 4) N</p>
+                    <p>|Fᵣ| = √(3² + 4²)</p>
+                    <p>|Fᵣ| = √25 = 5 N</p>
+                    <strong>Jawaban:</strong>
+                    <p>Resultan gaya adalah 5 N.</p>
+                </div>
+            </div>
+
+            <!-- PENERAPAN 2 -->
+            <div class="fisika-card">
+                <h3>2. Perpindahan Benda</h3>
+
+                <p>
+                    Perpindahan merupakan perubahan posisi benda
+                    dari titik awal menuju titik akhir.
+                    Perpindahan termasuk besaran vektor karena
+                    memiliki besar dan arah.
+                </p>
+
+                <div class="fisika-rumus">
+                    Δr = r₂ - r₁
+                </div>
+
+                <div class="fisika-contoh">
+                    <strong>Contoh soal:</strong>
+                    <p>
+                        Seseorang berjalan 3 meter ke timur,
+                        kemudian 4 meter ke utara.
+                    </p>
+                    <p>Δr = (3, 4) m</p>
+                    <p>|Δr| = √(3² + 4²)</p>
+                    <p>|Δr| = 5 m</p>
+                    <strong>Jawaban:</strong>
+                    <p>
+                        Besar perpindahan adalah 5 meter,
+                        sedangkan jarak lintasannya 7 meter.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PENERAPAN 3 -->
+            <div class="fisika-card">
+                <h3>3. Kecepatan Benda</h3>
+
+                <p>
+                    Kecepatan merupakan besaran vektor yang
+                    menunjukkan seberapa cepat dan ke arah mana
+                    suatu benda bergerak. Kecepatan dapat diuraikan
+                    menjadi komponen sumbu X dan Y.
+                </p>
+
+                <div class="fisika-rumus">
+                    v = (vₓ, vᵧ)
+                </div>
+
+                <div class="fisika-contoh">
+                    <strong>Contoh soal:</strong>
+                    <p>
+                        Sebuah benda bergerak dengan kecepatan
+                        6 m/s ke timur dan 8 m/s ke utara.
+                    </p>
+                    <p>v = (6, 8) m/s</p>
+                    <p>|v| = √(6² + 8²)</p>
+                    <p>|v| = 10 m/s</p>
+                    <strong>Jawaban:</strong>
+                    <p>Besar kecepatan adalah 10 m/s.</p>
+                </div>
+            </div>
+
+            <!-- PENERAPAN 4 -->
+            <div class="fisika-card">
+                <h3>4. Gaya pada Bidang Miring</h3>
+
+                <p>
+                    Konsep komponen vektor digunakan untuk
+                    menguraikan gaya berat benda pada bidang miring.
+                    Gaya berat dapat diuraikan menjadi komponen
+                    sejajar dan tegak lurus bidang.
+                </p>
+
+                <div class="fisika-rumus">
+                    W∥ = mg sin θ
+                    <br>
+                    W⊥ = mg cos θ
+                </div>
+
+                <div class="fisika-contoh">
+                    <strong>Contoh soal:</strong>
+                    <p>
+                        Benda bermassa 2 kg berada pada bidang
+                        miring dengan sudut 30°. Gunakan
+                        g = 10 m/s².
+                    </p>
+                    <p>W = 2 × 10 = 20 N</p>
+                    <p>W∥ = 20 × sin 30° = 10 N</p>
+                    <p>W⊥ = 20 × cos 30° = 17,32 N</p>
+                    <strong>Jawaban:</strong>
+                    <p>
+                        Komponen sejajar bidang adalah 10 N
+                        dan komponen tegak lurus bidang
+                        sekitar 17,32 N.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PENERAPAN 5 -->
+            <div class="fisika-card">
+                <h3>5. Usaha dalam Fisika</h3>
+
+                <p>
+                    Hasil kali titik (dot product) digunakan
+                    untuk menghitung usaha yang dilakukan oleh
+                    gaya ketika benda mengalami perpindahan.
+                </p>
+
+                <div class="fisika-rumus">
+                    W = F · s
+                    <br>
+                    W = |F||s| cos θ
+                </div>
+
+                <div class="fisika-contoh">
+                    <strong>Contoh soal:</strong>
+                    <p>
+                        Gaya sebesar 10 N menyebabkan benda
+                        berpindah sejauh 5 meter dengan sudut
+                        60° terhadap arah perpindahan.
+                    </p>
+                    <p>W = 10 × 5 × cos 60°</p>
+                    <p>W = 50 × 0,5</p>
+                    <p>W = 25 J</p>
+                    <strong>Jawaban:</strong>
+                    <p>Usaha yang dilakukan adalah 25 joule.</p>
+                </div>
+            </div>
+
+            <!-- PENERAPAN 6 -->
+            <div class="fisika-card">
+                <h3>6. Momen Gaya (Torsi)</h3>
+
+                <p>
+                    Hasil kali silang (cross product) digunakan
+                    untuk menghitung momen gaya yang menyebabkan
+                    suatu benda berputar terhadap titik atau sumbu.
+                </p>
+
+                <div class="fisika-rumus">
+                    τ = r × F
+                    <br>
+                    |τ| = rF sin θ
+                </div>
+
+                <div class="fisika-contoh">
+                    <strong>Contoh soal:</strong>
+                    <p>
+                        Gaya 10 N diberikan secara tegak lurus
+                        pada ujung kunci sepanjang 2 meter.
+                    </p>
+                    <p>τ = 2 × 10 × sin 90°</p>
+                    <p>τ = 20 N m</p>
+                    <strong>Jawaban:</strong>
+                    <p>Besar momen gaya adalah 20 N m.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- KALKULATOR INTERAKTIF -->
+        <div class="fisika-calculator">
+
+            <h3>Kalkulator Vektor dalam Fisika</h3>
+
+            <p>
+                Masukkan komponen X dan Y untuk menghitung
+                besar serta arah resultan vektor secara otomatis.
+            </p>
+
+            <div class="fisika-field">
+                <label for="jenisFisika">
+                    Pilih jenis besaran
+                </label>
+
+                <select id="jenisFisika">
+                    <option value="gaya">Resultan Gaya</option>
+                    <option value="perpindahan">Perpindahan</option>
+                    <option value="kecepatan">Kecepatan</option>
+                </select>
+            </div>
+
+            <div class="fisika-form-grid">
+
+                <div class="fisika-field">
+                    <label id="labelFisikaX" for="nilaiFisikaX">
+                        Komponen X (N)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="nilaiFisikaX"
+                        value="3"
+                        step="any"
+                        placeholder="Masukkan nilai X"
+                    >
+                </div>
+
+                <div class="fisika-field">
+                    <label id="labelFisikaY" for="nilaiFisikaY">
+                        Komponen Y (N)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="nilaiFisikaY"
+                        value="4"
+                        step="any"
+                        placeholder="Masukkan nilai Y"
+                    >
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="fisika-btn"
+                id="hitungFisikaBtn"
+            >
+                Hitung Vektor
+            </button>
+
+            <div class="fisika-hasil" id="hasilFisika">
+
+                <h4>Hasil Perhitungan</h4>
+
+                <p id="vektorFisika"></p>
+                <p id="rumusFisika"></p>
+                <p id="besarFisika"></p>
+                <p id="arahFisika"></p>
+                <p id="kesimpulanFisika"></p>
+
+            </div>
+
+        </div>
+
+        <div class="note" style="margin-top:25px;">
+            <strong>Kesimpulan:</strong>
+            <p>
+                Vektor memiliki banyak penerapan dalam fisika,
+                seperti menentukan resultan gaya, perpindahan,
+                kecepatan, komponen gaya pada bidang miring,
+                usaha, dan momen gaya. Dengan memahami konsep
+                vektor, berbagai permasalahan fisika dapat
+                dianalisis secara matematis.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+(function () {
+
+    const jenis = document.getElementById("jenisFisika");
+    const inputX = document.getElementById("nilaiFisikaX");
+    const inputY = document.getElementById("nilaiFisikaY");
+
+    const hasil = document.getElementById("hasilFisika");
+
+    const satuan = {
+        gaya: "N",
+        perpindahan: "m",
+        kecepatan: "m/s"
+    };
+
+    function ubahLabel() {
+        const unit = satuan[jenis.value];
+
+        document.getElementById("labelFisikaX").textContent =
+            "Komponen X (" + unit + ")";
+
+        document.getElementById("labelFisikaY").textContent =
+            "Komponen Y (" + unit + ")";
+
+        hasil.style.display = "none";
+    }
+
+    jenis.addEventListener("change", ubahLabel);
+
+    document.getElementById("hitungFisikaBtn")
+        .addEventListener("click", function () {
+
+            const x = Number(inputX.value);
+            const y = Number(inputY.value);
+
+            if (
+                inputX.value.trim() === "" ||
+                inputY.value.trim() === "" ||
+                !Number.isFinite(x) ||
+                !Number.isFinite(y)
+            ) {
+                alert("Masukkan nilai X dan Y yang valid!");
+                return;
+            }
+
+            const unit = satuan[jenis.value];
+
+            const besar = Math.sqrt(x * x + y * y);
+
+            let sudut = Math.atan2(y, x) * 180 / Math.PI;
+
+            if (sudut < 0) {
+                sudut += 360;
+            }
+
+            let nama = "";
+
+            if (jenis.value === "gaya") {
+                nama = "Resultan gaya";
+            } else if (jenis.value === "perpindahan") {
+                nama = "Besar perpindahan";
+            } else {
+                nama = "Besar kecepatan";
+            }
+
+            document.getElementById("vektorFisika").textContent =
+                "Vektor = (" + x + ", " + y + ") " + unit;
+
+            document.getElementById("rumusFisika").textContent =
+                "Rumus: R = √(X² + Y²)";
+
+            document.getElementById("besarFisika").textContent =
+                nama + " = " + besar.toFixed(2) + " " + unit;
+
+            document.getElementById("arahFisika").textContent =
+                "Arah vektor = " + sudut.toFixed(2) +
+                "° dari sumbu X positif.";
+
+            document.getElementById("kesimpulanFisika").textContent =
+                "Kesimpulan: " + nama + " yang diperoleh adalah " +
+                besar.toFixed(2) + " " + unit + ".";
+
+            hasil.style.display = "block";
+        });
+
+    ubahLabel();
+
+})();
+</script>
+
+<!-- AKHIR BAGIAN PENERAPAN VEKTOR DALAM FISIKA -->
+
+</body>
+</html>
